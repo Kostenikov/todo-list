@@ -19,6 +19,10 @@ from django.urls import path
 
 from todo_list.views import (
     TaskListView,
+    TaskCreateView,
+    TaskUpdateView,
+    TaskDeleteView,
+    task_change_status,
     TagListView,
     TagCreateView,
     TagUpdateView,
@@ -27,6 +31,10 @@ from todo_list.views import (
 
 urlpatterns = [
     path("", TaskListView.as_view(), name="task-list"),
+    path("task/create/", TaskCreateView.as_view(), name="task-create"),
+    path("task/<int:pk>/update/", TaskUpdateView.as_view(), name="task-update"),
+    path("task/<int:pk>/delete/", TaskDeleteView.as_view(), name="task-delete"),
+    path("task/<int:pk>/change-status/", task_change_status, name="task-change-status"),
     path("tags/", TagListView.as_view(), name="tag-list"),
     path("tags/create/", TagCreateView.as_view(), name="tag-create"),
     path("tags/<int:pk>/update/", TagUpdateView.as_view(), name="tag-update"),
