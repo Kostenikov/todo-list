@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    <strong>
+      TODO list <a href="{% url 'todo-list:task-create' %}" class="btn btn-primary link-to-page">Add task</a>
+    </strong>
+  </h1>
+  <br>
+  {% if task_list %}
+    <ul class="list-unstyled">
+      {% for task in task_list %}
+        <li>
+          <h3><strong>{{ task.description }}
+            {% if task.is_done %}
+              <span style="color: green">Done</span>
+              <a style="float: right" href="{% url 'todo-list:task-change-status' pk=task.pk %}"
+                 class="btn btn-secondary">
+                Undo
+              </a>
+            {% else %}
+              <span style="color: red">Not done</span>
+              <a style="float: right" href="{% url 'todo-list:task-change-status' pk=task.pk %}"
+                 class="btn btn-success">
+                Complete
+              </a>
+            {% endif %}
+          </strong></h3>
+        </li>
+        <br>
+        <li>
+          <h5>Created: {{ task.created_at }}
+            {% if task.deadline %}
+              <span style="color: darkred">
+              Deadline: {{ task.deadline }}
+              </span>
+            {% endif %} </h5>
+        </li>
+        <br>
+        <li>
+          <h3>
+            <span style="color: grey">Tags: {% if task.tags.all %}
+              {% for tag in task.tags.all %}
+                {{ tag.name }}
+              {% endfor %}
+            {% else %} No tags.
+
+            {% endif %}</span>
+            <a href="{% url 'todo-list:task-update' pk=task.pk %}">Update</a>
+            <a href="{% url 'todo-list:task-delete' pk=task.pk %}">Delete</a>
+          </h3>
+
+        </li>
+        <hr>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no tasks</p>
+  {% endif %}
+
+{% endblock %}
