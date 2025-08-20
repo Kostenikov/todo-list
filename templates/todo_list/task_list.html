@@ -5,18 +5,20 @@
     TODO list <a href="{% url 'todo-list:task-create' %}" class="btn btn-primary link-to-page">Add task</a>
   </h1><br>
   {% if task_list %}
-    <ul>
+    <ul class="list-unstyled">
       {% for task in task_list %}
         <li>
           <h3><strong>{{ task.description }}
             {% if task.is_done %}
               <span style="color: green">Done</span>
-              <a style="float: right" href="{% url 'todo-list:task-change-status' pk=task.pk %}" class="btn btn-secondary">
+              <a style="float: right" href="{% url 'todo-list:task-change-status' pk=task.pk %}"
+                 class="btn btn-secondary">
                 Undo
               </a>
             {% else %}
               <span style="color: red">Not done</span>
-              <a style="float: right" href="{% url 'todo-list:task-change-status' pk=task.pk %}" class="btn btn-success">
+              <a style="float: right" href="{% url 'todo-list:task-change-status' pk=task.pk %}"
+                 class="btn btn-success">
                 Complete
               </a>
             {% endif %}
