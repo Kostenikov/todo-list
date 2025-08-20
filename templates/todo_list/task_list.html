@@ -2,8 +2,11 @@
 
 {% block content %}
   <h1>
-    TODO list <a href="{% url 'todo-list:task-create' %}" class="btn btn-primary link-to-page">Add task</a>
-  </h1><br>
+    <strong>
+      TODO list <a href="{% url 'todo-list:task-create' %}" class="btn btn-primary link-to-page">Add task</a>
+    </strong>
+  </h1>
+  <br>
   {% if task_list %}
     <ul class="list-unstyled">
       {% for task in task_list %}

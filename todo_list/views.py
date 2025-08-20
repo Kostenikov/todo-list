@@ -1,14 +1,15 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views import generic
 
-from templates.todo_list.forms import TaskForm
+from todo_list.forms import TaskForm
 from todo_list.models import Task, Tag
 
 
 class TaskListView(generic.ListView):
     model = Task
-
+    queryset = Task.objects.prefetch_related("tags")
+    paginate_by = 5
 
 class TaskCreateView(generic.CreateView):
     model = Task
