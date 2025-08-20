@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    Tags
+  </h1>
+  {% if tag_list %}
+    <ul>
+      {% for tag in tag_list %}
+        <li>
+          <h3>{{ tag.name }}</h3>
+        </li>
+        <hr>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no tags</p>
+  {% endif %}
+
+{% endblock %}

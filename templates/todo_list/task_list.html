@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    TODO list
+  </h1>
+  {% if task_list %}
+    <ul>
+      {% for task in task_list %}
+        <li>
+          <h3>{{ task.description }}{{ task.is_done|yesno:" Done, Not done" }}</h3>
+        </li>
+        <br>
+        <li>
+          <p>Created: {{ task.created_at }}
+            {% if task.deadline %}
+              Deadline: {{ task.deadline }}
+            {% endif %} </p>
+        </li>
+        <br>
+        <li>
+        <h3>Tags: {{ task.tags.all }}</h3>
+        </li>
+        <hr>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no tasks</p>
+  {% endif %}
+
+{% endblock %}
